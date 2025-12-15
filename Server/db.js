@@ -35,8 +35,8 @@ async function updateUserWinnerStatus(Id) {
       .request()
       .input("Id", sql.Int, Id)
       .query(`
-          INSERT INTO dbo.tbl_Winners (Username, DateAdded)
-          SELECT Username, GETDATE()
+          INSERT INTO dbo.tbl_Winners (Username, Department, DateAdded)
+          SELECT Username, Email, GETDATE()
           FROM dbo.tbl_Users
           WHERE Id = @Id
         `);
